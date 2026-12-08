@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GEODYNAMICS 3D // Planetary Tectonic Explorer & Simulation Lab</title>
+  <title>Tectonix 3D // Planetary Tectonic Explorer & Simulation Lab</title>
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -211,72 +211,117 @@
   </div>
 </div>
 
-<div id="quake-timeline-hud" class="absolute bottom-24 left-1/2 -translate-x-1/2 z-40 hidden pointer-events-auto glass-panel p-4 rounded-2xl border border-rose-500/30 shadow-2xl w-[90%] max-w-xl text-xs font-mono transition-opacity duration-300 opacity-0">
+<!-- PLATE BOUNDARY LEGEND HUD -->
+<div id="plate-legend-hud" class="hidden opacity-0 transition-opacity duration-300 fixed top-24 right-6 z-20 glass-panel border border-slate-700/60 rounded-xl p-3.5 shadow-xl pointer-events-none">
+  <div class="text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-2.5">
+    Plate Boundaries
+  </div>
+  
+  <div class="space-y-2.5 text-xs font-space text-slate-200">
+    <!-- Convergent (Arrows pointing inward toward the line) -->
+    <div class="flex items-center space-x-3">
+      <svg class="w-8 h-6 shrink-0" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="2" y1="12" x2="30" y2="12" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" />
+        <!-- Top arrow pointing down -->
+        <line x1="16" y1="1.5" x2="16" y2="7" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M13 6L16 10L19 6H13Z" fill="#ef4444" />
+        <!-- Bottom arrow pointing up -->
+        <line x1="16" y1="22.5" x2="16" y2="17" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M13 18L16 14L19 18H13Z" fill="#ef4444" />
+      </svg>
+      <div>
+        <span class="font-bold text-white">Convergent</span>
+        <span class="text-[11px] text-slate-400 ml-1">(Colliding)</span>
+      </div>
+    </div>
+
+    <!-- Divergent (Arrows pointing outward away from the line) -->
+    <div class="flex items-center space-x-3">
+      <svg class="w-8 h-6 shrink-0" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="2" y1="12" x2="30" y2="12" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round" />
+        <!-- Top arrow pointing up -->
+        <line x1="16" y1="9" x2="16" y2="4" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M13 5L16 1L19 5H13Z" fill="#3b82f6" />
+        <!-- Bottom arrow pointing down -->
+        <line x1="16" y1="15" x2="16" y2="20" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M13 19L16 23L19 19H13Z" fill="#3b82f6" />
+      </svg>
+      <div>
+        <span class="font-bold text-white">Divergent</span>
+        <span class="text-[11px] text-slate-400 ml-1">(Spreading)</span>
+      </div>
+    </div>
+
+    <!-- Transform (Arrows sliding parallel in opposite directions) -->
+    <div class="flex items-center space-x-3">
+      <svg class="w-8 h-6 shrink-0" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="2" y1="12" x2="30" y2="12" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" />
+        <!-- Top arrow pointing right -->
+        <line x1="8" y1="6" x2="21" y2="6" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M20 3.5L24.5 6L20 8.5V3.5Z" fill="#f59e0b" />
+        <!-- Bottom arrow pointing left -->
+        <line x1="24" y1="18" x2="11" y2="18" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M12 15.5L7.5 18L12 20.5V15.5Z" fill="#f59e0b" />
+      </svg>
+      <div>
+        <span class="font-bold text-white">Transform</span>
+        <span class="text-[11px] text-slate-400 ml-1">(Sliding)</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- EARTHQUAKE HUD (bottom-24, 2015 - 2025) -->
+<div id="quake-timeline-hud" class="absolute bottom-24 left-1/2 -translate-x-1/2 z-40 hidden pointer-events-auto glass-panel p-4 rounded-2xl border border-cyan-500/30 shadow-2xl w-[90%] max-w-xl text-xs font-mono transition-opacity duration-300 opacity-0">
   <div class="flex items-center space-x-4">
 
-    <button id="quake-play-btn" class="w-10 h-10 rounded-xl bg-rose-500 hover:bg-rose-400 text-slate-950 flex items-center justify-center transition shrink-0">
+
+
+    <button id="quake-play-btn" class="w-10 h-10 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 flex items-center justify-center transition shrink-0">
       <i id="quake-play-icon" data-lucide="play" class="w-5 h-5 fill-current"></i>
       <i id="quake-pause-icon" data-lucide="pause" class="w-5 h-5 fill-current hidden"></i>
     </button>
-
     <div class="flex-1 flex flex-col space-y-2">
-      <div class="flex justify-between items-center text-[11px] text-rose-300 font-bold">
+      <div class="flex justify-between items-center text-[11px] text-cyan-300 font-bold">
         <span>2015.0</span>
-        <span id="quake-current-year" class="text-white text-sm bg-slate-900/50 px-3 py-1 rounded-lg border border-rose-500/20">Year: 2015.00</span>
+        <span id="quake-current-year" class="text-white text-sm bg-slate-900/50 px-3 py-1 rounded-lg border border-cyan-500/20">Year: 2015.00</span>
         <span>2025.0</span>
       </div>
-      <input type="range" id="quake-slider" min="2015" max="2025" value="2015" step="0.02" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-rose-500">
+      <input type="range" id="quake-slider" min="2015" max="2025" value="2015" step="0.02" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-cyan-500">
     </div>
   </div>
 </div>
 
-
-    <!-- Background Layer -->
-    <div id="space-bg" class="bg-grid-pattern"></div>
-    
-    <!-- Splash WebGL Canvas -->
-    <canvas id="splash-canvas" class="view-canvas z-10"></canvas>
-
-    <!-- Container for Permanent 3D Projected Screen Labels -->
-    <div id="pin-labels-container" class="absolute inset-0 z-20 pointer-events-none overflow-hidden"></div>
-
-    <!-- Main UI Overlay -->
-    <div id="splash-ui-overlay" class="relative z-30 flex flex-col justify-between h-full w-full pointer-events-none p-4 md:p-6">
-      
-
-<div id="plate-legend-hud" class="absolute top-20 right-6 bg-slate-900/80 border border-slate-700/50 p-4 rounded-xl shadow-lg hidden opacity-0 transition-opacity duration-300 pointer-events-none z-10 backdrop-blur-sm text-sm">
-  <h3 class="text-xs uppercase tracking-wider text-slate-400 mb-3 font-semibold">Boundary Types</h3>
-  <div class="space-y-3">
-    <!-- Convergent -->
-    <div class="flex items-center gap-3">
-      <div class="w-8 h-[3px] bg-red-500 relative flex items-center justify-between">
-        <div class="w-0 h-0 border-t-[4px] border-t-transparent border-b-[4px] border-b-transparent border-r-[6px] border-r-red-500 ml-1"></div>
-        <div class="w-0 h-0 border-t-[4px] border-t-transparent border-b-[4px] border-b-transparent border-l-[6px] border-l-red-500 mr-1"></div>
+<!-- VOLCANO HUD (bottom-48, 1900 - 2025) -->
+<div id="volcano-timeline-hud" class="absolute bottom-48 left-1/2 -translate-x-1/2 z-40 hidden pointer-events-auto glass-panel p-4 rounded-2xl border border-orange-500/30 shadow-2xl w-[90%] max-w-xl text-xs font-mono transition-opacity duration-300 opacity-0">
+  <div class="flex items-center space-x-4">
+    <button id="volcano-play-btn" class="w-10 h-10 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 flex items-center justify-center transition shrink-0">
+      <i id="volcano-play-icon" data-lucide="play" class="w-5 h-5 fill-current"></i>
+      <i id="volcano-pause-icon" data-lucide="pause" class="w-5 h-5 fill-current hidden"></i>
+    </button>
+    <div class="flex-1 flex flex-col space-y-2">
+      <div class="flex justify-between items-center text-[11px] text-orange-300 font-bold">
+        <span>1900</span>
+        <span id="volcano-current-year" class="text-white text-sm bg-slate-900/50 px-3 py-1 rounded-lg border border-orange-500/20">Year: 1900.00</span>
+        <span>2025</span>
       </div>
-      <span class="text-slate-200">Convergent (Destructive)</span>
-    </div>
-    <!-- Divergent -->
-    <div class="flex items-center gap-3">
-      <div class="w-8 h-[3px] bg-blue-500 relative flex items-center justify-between">
-        <div class="w-0 h-0 border-t-[4px] border-t-transparent border-b-[4px] border-b-transparent border-r-[6px] border-r-blue-500 rotate-180 -ml-1"></div>
-        <div class="w-0 h-0 border-t-[4px] border-t-transparent border-b-[4px] border-b-transparent border-l-[6px] border-l-blue-500 rotate-180 -mr-1"></div>
-      </div>
-      <span class="text-slate-200">Divergent (Constructive)</span>
-    </div>
-    <!-- Transform -->
-    <div class="flex items-center gap-3">
-      <div class="w-8 relative flex flex-col gap-[3px]">
-        <div class="w-full h-[2px] bg-amber-500 relative">
-           <div class="absolute right-[-2px] top-[-2px] w-0 h-0 border-t-[3px] border-t-transparent border-b-[3px] border-b-transparent border-l-[5px] border-l-amber-500"></div>
-        </div>
-        <div class="w-full h-[2px] bg-amber-500 relative">
-           <div class="absolute left-[-2px] top-[-2px] w-0 h-0 border-t-[3px] border-t-transparent border-b-[3px] border-b-transparent border-r-[5px] border-r-amber-500"></div>
-        </div>
-      </div>
-      <span class="text-slate-200">Transform (Conservative)</span>
+      <input type="range" id="volcano-slider" min="1900" max="2025" value="1900" step="0.1" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-orange-500">
     </div>
   </div>
 </div>
+
+<!-- Background Layer -->
+<div id="space-bg" class="bg-grid-pattern"></div>
+
+<!-- Splash WebGL Canvas -->
+<canvas id="splash-canvas" class="view-canvas z-10"></canvas>
+
+<!-- Container for Permanent 3D Projected Screen Labels -->
+<div id="pin-labels-container" class="absolute inset-0 z-20 pointer-events-none overflow-hidden"></div>
+
+<!-- Main UI Overlay -->
+<div id="splash-ui-overlay" class="relative z-30 flex flex-col justify-between h-full w-full pointer-events-none p-4 md:p-6">
 
       <!-- Top Header Bar -->
       <header class="flex items-center justify-between w-full pointer-events-auto">
@@ -290,7 +335,7 @@
           </div>
           <div>
             <h1 class="font-space font-bold text-lg md:text-xl tracking-wider text-white flex items-center gap-2">
-              GEODYNAMICS <span class="text-xs px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-mono">v3.0</span>
+              Tectonix 3D <span class="text-xs px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-mono">v3.0</span>
             </h1>
             <p class="text-xs text-slate-400 font-mono tracking-tight hidden sm:block">PLANETARY TECTONIC & SEISMIC EXPLORER</p>
           </div>
@@ -309,10 +354,10 @@
             <div>ALT: <span id="telemetry-alt" class="text-cyan-400 font-bold">16.0km</span></div>
           </div>
 
-          <button id="header-reset-btn" class="glass-pill px-3 py-2 rounded-xl text-xs font-mono text-cyan-400 hover:text-white flex items-center space-x-1.5 transition" title="Reset View & Unlock Rotation">
-            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-            <span class="hidden sm:inline">FREE ORBIT</span>
-          </button>
+           <button id="header-reset-btn" class="hidden glass-pill px-3 py-2 rounded-xl text-xs font-mono text-cyan-400 hover:text-white flex items-center space-x-1.5 transition" title="Reset View & Unlock Rotation">
+  <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+  <span class="hidden sm:inline">FREE ORBIT</span>
+</button>
 
           <button id="help-btn" class="glass-pill p-2.5 rounded-xl text-slate-300 hover:text-white flex items-center justify-center transition" title="Instructions & Info">
             <i data-lucide="help-circle" class="w-5 h-5"></i>
@@ -395,6 +440,7 @@
         <nav class="flex items-center gap-2 overflow-x-auto max-w-full py-1 px-1 scrollbar-none" id="quick-nav"></nav>
 
         <div id="controls-dock" class="flex items-center space-x-1 glass-panel p-1 rounded-2xl">
+
   <!-- Toggle Auto-Rotation Button -->
   <button id="toggle-rotate" class="group relative glass-pill p-2 rounded-xl text-cyan-400 hover:text-white transition">
     <i data-lucide="rotate-cw" class="w-4 h-4"></i>
@@ -415,6 +461,17 @@
     </div>
   </div>
 </button>
+
+<button id="toggle-volcanoes" class="group relative glass-pill p-2 rounded-xl text-slate-400 hover:text-white transition">
+  <i data-lucide="flame" class="w-4 h-4"></i>
+  <div class="pointer-events-none absolute bottom-full mb-2.5 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all duration-200 translate-y-1 group-hover:translate-y-0 z-50">
+    <div class="relative px-2.5 py-1 rounded-lg bg-slate-900/95 border border-orange-500/30 text-[11px] font-mono text-orange-300 shadow-xl whitespace-nowrap">
+      Historical Volcanic Eruptions
+      <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-slate-900 border-r border-b border-orange-500/30 rotate-45"></div>
+    </div>
+  </div>
+</button>
+
 
 <button id="toggle-quakes" class="group relative glass-pill p-2 rounded-xl text-slate-400 hover:text-white transition">
   <i data-lucide="activity" class="w-4 h-4"></i>
@@ -449,9 +506,10 @@
     </div>
   </button>
 
-  <!-- Reset View Button -->
-  <button id="dock-reset-btn" class="group relative glass-pill p-2 rounded-xl text-slate-400 hover:text-white transition">
+<!-- Reset View Button -->
+  <button id="dock-reset-btn" class="hidden group relative glass-pill p-2 rounded-xl text-slate-400 hover:text-white transition">
     <i data-lucide="maximize-2" class="w-4 h-4"></i>
+
     <!-- Info Bubble -->
     <div class="pointer-events-none absolute bottom-full mb-2.5 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all duration-200 translate-y-1 group-hover:translate-y-0 z-50">
       <div class="relative px-2.5 py-1 rounded-lg bg-slate-900/95 border border-cyan-500/30 text-[11px] font-mono text-slate-300 shadow-xl whitespace-nowrap">
@@ -472,45 +530,58 @@
         </div>
       </div>
     </div>
-
-    <!-- Welcome / Help Modal -->
-    <div id="welcome-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md transition-opacity duration-300 opacity-0 pointer-events-none">
-      <div class="glass-panel max-w-lg w-full p-6 md:p-8 rounded-3xl border border-cyan-500/30 text-center space-y-6 shadow-2xl relative">
-        <div class="w-16 h-16 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center mx-auto">
-          <i data-lucide="compass" class="w-8 h-8 animate-spin" style="animation-duration: 12s;"></i>
-        </div>
-        <div>
-          <h3 class="font-space text-2xl font-bold text-white">PLANETARY TECTONIC EXPLORER</h3>
-          <p class="text-xs text-slate-400 mt-2 leading-relaxed">
-            Interactive 3D planetary model featuring permanent screen-projected HUD labels, fault zone inspection, and integrated 3D geological physics animations.
-          </p>
-        </div>
-        
-        <div class="grid grid-cols-3 gap-3 text-left font-mono text-[11px] text-slate-300">
-          <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
-            <i data-lucide="mouse-pointer" class="w-4 h-4 text-cyan-400 mb-1"></i>
-            <span class="block font-bold text-white">DRAG GLOBE</span>
-            <span>Instantly rotate Earth</span>
-          </div>
-          <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
-            <i data-lucide="tag" class="w-4 h-4 text-cyan-400 mb-1"></i>
-            <span class="block font-bold text-white">CLICK LABELS</span>
-            <span>Focus fault zones</span>
-          </div>
-          <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
-            <i data-lucide="play-circle" class="w-4 h-4 text-cyan-400 mb-1"></i>
-            <span class="block font-bold text-white">SIMULATE</span>
-            <span>Launch 3D Lab</span>
-          </div>
-        </div>
-
-        <button id="dismiss-modal-btn" class="w-full py-3.5 px-6 rounded-2xl font-space font-bold text-xs tracking-wider uppercase bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-lg shadow-cyan-500/25 transition">
-          Begin Exploration
-        </button>
+<!-- Welcome / Help Modal -->
+  <div id="welcome-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md transition-opacity duration-300 opacity-0 pointer-events-none">
+    <div class="glass-panel max-w-lg w-full p-6 md:p-8 rounded-3xl border border-cyan-500/30 text-center space-y-6 shadow-2xl relative">
+      <div class="w-16 h-16 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center mx-auto">
+        <i data-lucide="compass" class="w-8 h-8 animate-spin" style="animation-duration: 12s;"></i>
       </div>
+      <div>
+        <h3 class="font-space text-2xl font-bold text-white">Welcome to Tectonix 3D!</h3>
+        <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+          Tectonix is an interactive 3D planetary model featuring global tectonic boundaries, an array of integrated sensors, and 3D animations for each type of plate interaction.
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-left font-mono text-[11px] text-slate-300">
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+          <i data-lucide="mouse-pointer" class="w-4 h-4 text-cyan-400 mb-1"></i>
+          <span class="block font-bold text-white">DRAG GLOBE</span>
+          <span>Instantly rotate Earth</span>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+          <i data-lucide="tag" class="w-4 h-4 text-cyan-400 mb-1"></i>
+          <span class="block font-bold text-white">CLICK LABELS</span>
+          <span>Focus on Points of Interest</span>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+          <i data-lucide="flame" class="w-4 h-4 text-cyan-400 mb-1"></i>
+          <span class="block font-bold text-white">VOLCANOES</span>
+          <span>Play eruption timeline</span>
+        </div>
+        <!-- Feature Toggles & Timelines -->
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+          <i data-lucide="map" class="w-4 h-4 text-cyan-400 mb-1"></i>
+          <span class="block font-bold text-white">BOUNDARIES</span>
+          <span>Toggle tectonic plate boundaries</span>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+          <i data-lucide="activity" class="w-4 h-4 text-cyan-400 mb-1"></i>
+          <span class="block font-bold text-white">EARTHQUAKES</span>
+          <span>Play 2015-2025 timeline</span>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+          <i data-lucide="mountain-snow" class="w-4 h-4 text-cyan-400 mb-1"></i>
+          <span class="block font-bold text-white">SENSOR</span>
+          <span>View elevation / bathymetry</span>
+        </div>
+      </div>
+
+      <button id="dismiss-modal-btn" class="w-full py-3.5 px-6 rounded-2xl font-space font-bold text-xs tracking-wider uppercase bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-lg shadow-cyan-500/25 transition">
+        Begin Exploration
+      </button>
     </div>
   </div>
-
 
   <!-- =========================================================================
        VIEW 2: TECTONIX 3D SIMULATION LAB
@@ -640,41 +711,54 @@
       </div>
 
       <!-- Bottom Timeline Scrubbing Bar -->
-      <div class="absolute bottom-4 left-4 right-4 md:left-1/2 md:-translate-x-1/2 md:w-[620px] pointer-events-auto z-20">
-        <div class="glass-panel p-3 md:p-4 rounded-2xl shadow-2xl flex flex-col space-y-2.5 border border-slate-700/80">
-          <div class="flex items-center space-x-3">
-            <button id="play-pause-btn" onclick="togglePlayPause()" class="w-10 h-10 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 flex items-center justify-center shadow-lg shadow-sky-500/25 transition shrink-0">
-              <i id="play-icon" data-lucide="play" class="w-5 h-5 hidden fill-current"></i>
-              <i id="pause-icon" data-lucide="pause" class="w-5 h-5 fill-current"></i>
-            </button>
-
-            <div class="flex-1 flex flex-col space-y-1">
-              <div class="flex justify-between items-center text-[11px] font-semibold text-slate-400">
-                <span class="flex items-center space-x-1">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                  <span>Geological Timeline</span>
-                </span>
-                <span id="time-display" class="font-mono text-sky-300">0.0 Myrs (0%)</span>
-              </div>
-              <input type="range" id="time-slider" min="0" max="100" value="0" step="0.1" oninput="onSliderInput(this.value)" class="w-full">
-            </div>
-
-            <div class="flex flex-col items-end space-y-1 shrink-0">
-              <select id="speed-select" onchange="setSpeed(this.value)" class="bg-slate-900 border border-slate-700 text-xs text-sky-300 rounded-lg px-2 py-1 focus:ring-sky-500">
-                <option value="0.5">0.5x Speed</option>
-                <option value="1.0" selected>1.0x Speed</option>
-                <option value="2.0">2.0x Speed</option>
-              </select>
-            </div>
-          </div>
-
-          <div id="status-hint" class="text-[11px] text-slate-300 bg-slate-900/60 rounded-lg px-2.5 py-1 flex items-center justify-between border border-slate-800">
-            <span id="status-text">▶ Subduction active — Dynamic slab melting, magma conduits, and explosive eruption active.</span>
-            <span class="text-slate-400 hidden sm:inline">Use Mouse to Orbit & Zoom</span>
-          </div>
-        </div>
+<div class="absolute bottom-4 left-4 right-4 md:left-1/2 md:-translate-x-1/2 md:w-[620px] pointer-events-auto z-20">
+  <div class="glass-panel p-3 md:p-4 rounded-2xl shadow-2xl flex flex-col space-y-2.5 border border-slate-700/80">
+    <div class="flex items-center justify-between text-[11px] font-semibold text-slate-400">
+      <span class="flex items-center space-x-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Geological Timeline</span>
+      </span>
+      <div class="flex items-center space-x-3">
+        <span id="time-display" class="font-mono text-sky-300">0.0 Myrs (0%)</span>
+        <button
+          type="button"
+          id="timeline-minimize-btn"
+          onclick="toggleTimelineBox(this)"
+          title="Minimize timeline"
+          class="px-2 py-0.5 text-xs rounded bg-slate-800 text-slate-200 hover:bg-slate-700 transition"
+        >
+          −
+        </button>
       </div>
     </div>
+
+    <div id="timeline-body" class="flex flex-col space-y-2.5">
+      <div class="flex items-center space-x-3">
+        <button id="play-pause-btn" onclick="togglePlayPause()" class="w-10 h-10 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 flex items-center justify-center shadow-lg shadow-sky-500/25 transition shrink-0">
+          <i id="play-icon" data-lucide="play" class="w-5 h-5 hidden fill-current"></i>
+          <i id="pause-icon" data-lucide="pause" class="w-5 h-5 fill-current"></i>
+        </button>
+
+        <div class="flex-1 flex flex-col space-y-1">
+          <input type="range" id="time-slider" min="0" max="100" value="0" step="0.1" oninput="onSliderInput(this.value)" class="w-full">
+        </div>
+
+        <div class="flex flex-col items-end space-y-1 shrink-0">
+          <select id="speed-select" onchange="setSpeed(this.value)" class="bg-slate-900 border border-slate-700 text-xs text-sky-300 rounded-lg px-2 py-1 focus:ring-sky-500">
+            <option value="0.5">0.5x Speed</option>
+            <option value="1.0" selected>1.0x Speed</option>
+            <option value="2.0">2.0x Speed</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="status-hint" class="text-[11px] text-slate-300 bg-slate-900/60 rounded-lg px-2.5 py-1 flex items-center justify-between border border-slate-800">
+        <span id="status-text">▶ Subduction active — Subducted crust melts and becomes less dense, pushes upwards, and triggers volcanic activity.</span>
+        <span class="text-slate-400 hidden sm:inline">Use Mouse to Orbit & Zoom</span>
+      </div>
+    </div>
+  </div>
+</div>
 
     <!-- Educational Hotspot Modal -->
     <div id="hotspot-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
@@ -958,7 +1042,7 @@
         const totalMantleTemp = Math.round(baseMantleTemp + convectionOffset);
 
         if (absX < 2.0 && y > -3.5) {
-          return { tempC: totalMantleTemp, region: "Upwelling Mantle Plume / Partial Melt Zone", depthKm: depthKm, state: "Decompression Partial Melt (Magma Source)" };
+          return { tempC: totalMantleTemp, region: "Upwelling Mantle Plume / Partial Melt Zone", depthKm: depthKm, state: "Partial Melt (Magma Source)" };
         }
         return { tempC: totalMantleTemp, region: absX < 5.0 ? "Upwelling Asthenospheric Mantle" : "Convective Asthenosphere", depthKm: depthKm, state: convectionOffset > 50 ? "Hot Upwelling Convection Limb" : (convectionOffset < -30 ? "Cool Downwelling Convection Limb" : "Ductile Solid Mantle") };
       }
@@ -2055,7 +2139,7 @@ function sampleElevationAndBathymetry(targetLat, targetLon) {
         borderColorClass: "border-red-500/50",
         badgeBgClass: "bg-red-500",
         textColorClass: "text-red-400",
-        velocity: "~33 - 37 mm/yr",
+        velocity: "~3.3 - 3.7 cm/yr",
         depth: "0 - 15 km",
         plateA: "Pacific Plate",
         plateB: "North American Plate",
@@ -2077,13 +2161,13 @@ function sampleElevationAndBathymetry(targetLat, targetLon) {
   borderColorClass: "border-orange-500/50",
   badgeBgClass: "bg-orange-500",
   textColorClass: "text-orange-400",
-  velocity: "~75 - 90 mm/yr NW",
+  velocity: "~7.5 - 9 cm/yr NW",
   depth: "0 - 2,900 km (Core-Mantle Boundary Plume)",
   plateA: "Pacific Plate (Overriding)",
   plateB: "Deep Mantle Plume (Stationary)",
-  seismicLevel: "MODERATE (Volcanic Flank Tremors)",
+  seismicLevel: " MODERATE",
   seismicPct: "58%",
-  description: "A stationary deep-mantle thermal plume beneath the moving Pacific Plate. As the plate drifts northwest over tens of millions of years, an age-progressive chain of shield volcanoes and island guyots is formed."
+  description: "A stationary deep-mantle thermal plume beneath the moving Pacific Plate. As the plate drifts northwest over tens of millions of years, an age-progressive chain of shield volcanoes and islands is formed."
 },
 
 {
@@ -2098,11 +2182,11 @@ function sampleElevationAndBathymetry(targetLat, targetLon) {
   borderColorClass: "border-sky-500/50",
   badgeBgClass: "bg-sky-500",
   textColorClass: "text-sky-400",
-  velocity: "~30 - 40 mm/yr",
+  velocity: "~3 - 4 cm/yr",
   depth: "0 - 700 km (Challenger Deep 10.98 km)",
   plateA: "Pacific Plate",
   plateB: "Mariana / Philippine Sea Plate",
-  seismicLevel: "HIGH (Deep Subduction Seismicity)",
+  seismicLevel: " HIGH (Deep Subduction Seismicity)",
   seismicPct: "78%",
   description: "The deepest ocean trench on Earth, formed by the subduction of the old, cold, and dense Pacific Plate beneath the Mariana Microplate and Philippine Sea Plate. Features deep-focus earthquakes and submarine volcanic arc systems."
 },
@@ -2119,11 +2203,11 @@ function sampleElevationAndBathymetry(targetLat, targetLon) {
         borderColorClass: "border-cyan-500/50",
         badgeBgClass: "bg-cyan-500",
         textColorClass: "text-cyan-400",
-        velocity: "~65 - 70 mm/yr",
+        velocity: "~6.5 - 7 cm/yr",
         depth: "0 - 600+ km",
         plateA: "Nazca Plate",
         plateB: "South American Plate",
-        seismicLevel: "CRITICAL (M9.5 Historical)",
+        seismicLevel: "CRITICAL (M9.5)",
         seismicPct: "95%",
         description: "Formed by the active subduction of the dense oceanic Nazca Plate beneath the South American continental plate, giving rise to the volcanic Andes mountain range and deep ocean trenches."
       },
@@ -2139,7 +2223,7 @@ function sampleElevationAndBathymetry(targetLat, targetLon) {
         borderColorClass: "border-amber-500/50",
         badgeBgClass: "bg-amber-500",
         textColorClass: "text-amber-400",
-        velocity: "~25 mm/yr",
+        velocity: "~2.5 cm/yr",
         depth: "2,500m axial rift",
         plateA: "Eurasian / African",
         plateB: "North / South American",
@@ -2159,7 +2243,7 @@ function sampleElevationAndBathymetry(targetLat, targetLon) {
         borderColorClass: "border-emerald-500/50",
         badgeBgClass: "bg-emerald-500",
         textColorClass: "text-emerald-400",
-        velocity: "~6 - 7 mm/yr",
+        velocity: "~0.6 - 0.7 cm/yr",
         depth: "0 - 35 km",
         plateA: "Nubian Microplate",
         plateB: "Somali Microplate",
@@ -2179,17 +2263,17 @@ function sampleElevationAndBathymetry(targetLat, targetLon) {
         borderColorClass: "border-fuchsia-500/50",
         badgeBgClass: "bg-fuchsia-500",
         textColorClass: "text-fuchsia-400",
-        velocity: "~40 - 50 mm/yr",
+        velocity: "~4 - 5 cm/yr",
         depth: "0 - 70 km crustal root",
         plateA: "Indian Plate",
         plateB: "Eurasian Plate",
-        seismicLevel: "EXTREME (M8+ Recurrence)",
+        seismicLevel: "EXTREME (M8+)",
         seismicPct: "88%",
         description: "The ongoing continental collision between the Indian Plate and Eurasian Plate, driving the uplift of Mount Everest and the Tibetan Plateau while generating major seismic faulting."
       }
     ];
 
-    // Navigation Switcher
+   // Navigation Switcher
     function transitionToLab(boundaryType) {
       const splashView = document.getElementById('splash-view');
       const labView = document.getElementById('lab-view');
@@ -2197,6 +2281,13 @@ function sampleElevationAndBathymetry(targetLat, targetLon) {
       splashView.classList.add('opacity-0', 'pointer-events-none');
       setTimeout(() => {
         splashView.classList.add('hidden');
+
+        // Pause the splash animation loop while in the lab
+        if (splashAnimId !== null) {
+          cancelAnimationFrame(splashAnimId);
+          splashAnimId = null;
+        }
+
         labView.classList.remove('hidden', 'pointer-events-none');
         labView.classList.remove('opacity-0');
         labView.classList.add('opacity-100');
@@ -2210,28 +2301,32 @@ function sampleElevationAndBathymetry(targetLat, targetLon) {
         switchBoundary(boundaryType || 'ocean-cont-conv');
       }, 350);
     }
+function transitionToSplash() {
+      const splashView = document.getElementById('splash-view');
+      const labView = document.getElementById('lab-view');
 
-    function transitionToSplash() {
-  const splashView = document.getElementById('splash-view');
-  const labView = document.getElementById('lab-view');
+      // Dismiss body-level HUD overlays (Temp Inspector, Strain Bar, etc.) and clear lab 3D objects
+      clearActiveBoundary();
+      if (typeof closeQuizModal === 'function') closeQuizModal();
+      if (typeof closeHotspotModal === 'function') closeHotspotModal();
 
-  // Dismiss body-level HUD overlays (Temp Inspector, Strain Bar, etc.) and clear lab 3D objects
-  clearActiveBoundary();
-  if (typeof closeQuizModal === 'function') closeQuizModal();
-  if (typeof closeHotspotModal === 'function') closeHotspotModal();
+      labView.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        labView.classList.add('hidden');
+        splashView.classList.remove('hidden', 'pointer-events-none');
+        splashView.classList.remove('opacity-0');
+        splashView.classList.add('opacity-100');
 
-  labView.classList.add('opacity-0', 'pointer-events-none');
-  setTimeout(() => {
-    splashView.classList.remove('hidden', 'pointer-events-none');
-    splashView.classList.remove('opacity-0');
-    splashView.classList.add('opacity-100');
+        onSplashWindowResize();
 
-    onSplashWindowResize();
-  }, 350);
-}
+        // Restart the splash animation loop when returning to the globe
+        if (splashAnimId === null) {
+          animateSplash(performance.now());
+        }
+      }, 350);
+    }
 
     document.getElementById('return-to-globe-btn').addEventListener('click', transitionToSplash);
-
 
     /* =========================================================================
        GLOBE SPLASH PAGE ENGINE
@@ -2991,6 +3086,338 @@ const EARTHQUAKES_2015_2025 = [
   { year: 2025.95, lat: -3.2, lon: 147.8, mag: 6.5, name: "Admiralty Islands, Papua New Guinea" },
 ];
 
+/* =========================================================================
+   VOLCANIC ERUPTIONS (1900-2025) & CONE MESH GENERATION
+   ========================================================================= */
+const VOLCANIC_ERUPTIONS = [
+  { year: 1902.3, lat: 13.3, lon: -61.2, vei: 4, name: "La Soufrière, St. Vincent" },
+  { year: 1902.3, lat: 14.8, lon: -61.1, vei: 4, name: "Mt. Pelée, Martinique" },
+  { year: 1902.8, lat: 14.8, lon: -91.6, vei: 6, name: "Santa María, Guatemala" },
+  { year: 1906.2, lat: 40.8, lon: 14.4, vei: 4, name: "Mount Vesuvius, Italy" },
+  { year: 1907.2, lat: 51.8, lon: 157.5, vei: 5, name: "Ksudach, Russia" },
+  { year: 1911.0, lat: 14.0, lon: 121.0, vei: 3, name: "Taal, Philippines" },
+  { year: 1912.4, lat: 58.2, lon: -155.1, vei: 6, name: "Novarupta, Alaska" },
+  { year: 1913.0, lat: 19.5, lon: -103.6, vei: 4, name: "Colima, Mexico" },
+  { year: 1914.0, lat: 31.6, lon: 130.7, vei: 4, name: "Sakurajima, Japan" },
+  { year: 1915.4, lat: 40.5, lon: -121.5, vei: 3, name: "Lassen Peak, USA" },
+  { year: 1917.4, lat: 13.7, lon: -89.3, vei: 3, name: "San Salvador, El Salvador" },
+  { year: 1918.8, lat: 63.6, lon: -19.1, vei: 4, name: "Katla, Iceland" },
+  { year: 1919.4, lat: -7.9, lon: 112.3, vei: 4, name: "Kelud, Indonesia" },
+  { year: 1920.8, lat: 19.0, lon: -98.6, vei: 3, name: "Popocatépetl, Mexico" },
+  { year: 1921.9, lat: -39.4, lon: -71.9, vei: 3, name: "Villarrica, Chile" },
+  { year: 1926.4, lat: 43.4, lon: 142.7, vei: 3, name: "Tokachidake, Japan" },
+  { year: 1928.8, lat: 37.8, lon: 15.0, vei: 3, name: "Mount Etna, Italy" },
+  { year: 1929.4, lat: 42.1, lon: 140.7, vei: 4, name: "Hokkaido-Komagatake, Japan" },
+  { year: 1929.8, lat: 14.7, lon: -91.6, vei: 3, name: "Santiaguito, Guatemala" },
+  { year: 1930.7, lat: 38.8, lon: 15.2, vei: 3, name: "Stromboli, Italy" },
+  { year: 1930.9, lat: -7.5, lon: 110.4, vei: 3, name: "Merapi, Indonesia" },
+  { year: 1931.3, lat: 56.9, lon: -158.2, vei: 4, name: "Aniakchak, Alaska" },
+  { year: 1932.0, lat: 14.5, lon: -90.9, vei: 4, name: "Fuego, Guatemala" },
+  { year: 1932.3, lat: -35.7, lon: -70.8, vei: 5, name: "Quizapu, Chile" },
+  { year: 1933.0, lat: 49.1, lon: 154.5, vei: 5, name: "Kharimkotan, Russia" },
+  { year: 1933.5, lat: -5.3, lon: 104.3, vei: 4, name: "Suoh, Indonesia" },
+  { year: 1937.4, lat: -4.2, lon: 152.2, vei: 4, name: "Rabaul, Papua New Guinea" },
+  { year: 1943.1, lat: 19.5, lon: -102.3, vei: 4, name: "Parícutin, Mexico" },
+  { year: 1944.2, lat: 40.8, lon: 14.4, vei: 3, name: "Mount Vesuvius, Italy" },
+  { year: 1945.0, lat: 56.1, lon: 160.6, vei: 4, name: "Klyuchevskaya Sopka, Russia" },
+  { year: 1946.9, lat: 48.1, lon: 153.2, vei: 4, name: "Sarychev Peak, Russia" },
+  { year: 1947.2, lat: 64.0, lon: -19.7, vei: 4, name: "Hekla, Iceland" },
+  { year: 1951.1, lat: -8.9, lon: 148.2, vei: 4, name: "Mount Lamington, Papua New Guinea" },
+  { year: 1951.6, lat: -7.9, lon: 112.3, vei: 4, name: "Kelud, Indonesia" },
+  { year: 1951.9, lat: 9.2, lon: 124.7, vei: 3, name: "Hibok-Hibok, Philippines" },
+  { year: 1952.7, lat: 31.9, lon: 140.0, vei: 3, name: "Myojin-sho, Japan" },
+  { year: 1953.5, lat: 61.3, lon: -152.3, vei: 4, name: "Mount Spurr, Alaska" },
+  { year: 1955.5, lat: -40.4, lon: -72.1, vei: 4, name: "Carrán-Los Venados, Chile" },
+  { year: 1956.2, lat: 56.0, lon: 160.6, vei: 5, name: "Bezymianny, Russia" },
+  { year: 1957.7, lat: 38.6, lon: -28.8, vei: 3, name: "Capelinhos, Azores" },
+  { year: 1960.4, lat: -40.6, lon: -72.1, vei: 3, name: "Cordón Caulle, Chile" },
+  { year: 1961.1, lat: -41.3, lon: -72.6, vei: 3, name: "Calbuco, Chile" },
+  { year: 1963.2, lat: -8.3, lon: 115.5, vei: 5, name: "Mount Agung, Indonesia" },
+  { year: 1963.2, lat: 10.0, lon: -83.9, vei: 3, name: "Irazú, Costa Rica" },
+  { year: 1963.9, lat: 63.3, lon: -20.6, vei: 3, name: "Surtsey, Iceland" },
+  { year: 1964.9, lat: 56.7, lon: 161.4, vei: 4, name: "Shiveluch, Russia" },
+  { year: 1965.7, lat: 14.0, lon: 121.0, vei: 4, name: "Taal, Philippines" },
+  { year: 1966.3, lat: -7.9, lon: 112.3, vei: 4, name: "Kelud, Indonesia" },
+  { year: 1966.6, lat: 3.7, lon: 125.5, vei: 4, name: "Awu, Indonesia" },
+  { year: 1968.4, lat: -0.4, lon: -91.6, vei: 4, name: "Fernandina, Galápagos" },
+  { year: 1968.6, lat: 10.5, lon: -84.7, vei: 3, name: "Arenal, Costa Rica" },
+  { year: 1970.3, lat: 64.0, lon: -19.7, vei: 3, name: "Hekla, Iceland" },
+  { year: 1971.9, lat: -39.4, lon: -71.9, vei: 3, name: "Villarrica, Chile" },
+  { year: 1973.1, lat: 63.4, lon: -20.2, vei: 3, name: "Eldfell, Iceland" },
+  { year: 1973.5, lat: 44.4, lon: 146.3, vei: 4, name: "Tiatia, Russia" },
+  { year: 1974.8, lat: 14.5, lon: -90.9, vei: 4, name: "Fuego, Guatemala" },
+  { year: 1975.5, lat: 55.8, lon: 160.3, vei: 4, name: "Tolbachik, Russia" },
+  { year: 1976.1, lat: 59.4, lon: -153.4, vei: 4, name: "Augustine, Alaska" },
+  { year: 1977.6, lat: 42.5, lon: 140.8, vei: 3, name: "Usu, Japan" },
+  { year: 1979.3, lat: 13.3, lon: -61.2, vei: 3, name: "La Soufrière, St. Vincent" },
+  { year: 1980.3, lat: 46.2, lon: -122.1, vei: 5, name: "Mt. St. Helens, USA" },
+  { year: 1980.6, lat: 64.0, lon: -19.7, vei: 3, name: "Hekla, Iceland" },
+  { year: 1981.3, lat: 50.9, lon: 155.6, vei: 4, name: "Alaid, Russia" },
+  { year: 1981.4, lat: 18.1, lon: 145.8, vei: 4, name: "Pagan, Northern Mariana Islands" },
+  { year: 1982.2, lat: 17.4, lon: -93.2, vei: 5, name: "El Chichón, Mexico" },
+  { year: 1982.3, lat: -7.3, lon: 108.1, vei: 4, name: "Galunggung, Indonesia" },
+  { year: 1983.5, lat: -0.2, lon: 121.6, vei: 4, name: "Colo, Indonesia" },
+  { year: 1984.7, lat: 13.3, lon: 123.7, vei: 3, name: "Mayon, Philippines" },
+  { year: 1985.9, lat: 4.9, lon: -75.3, vei: 3, name: "Nevado del Ruiz, Colombia" },
+  { year: 1986.2, lat: 59.4, lon: -153.4, vei: 4, name: "Augustine, Alaska" },
+  { year: 1986.9, lat: 50.3, lon: 155.5, vei: 4, name: "Chikurachki, Russia" },
+  { year: 1986.9, lat: 34.7, lon: 139.4, vei: 3, name: "Izu-Oshima, Japan" },
+  { year: 1989.9, lat: 60.5, lon: -152.7, vei: 3, name: "Mount Redoubt, Alaska" },
+  { year: 1990.1, lat: -7.9, lon: 112.3, vei: 4, name: "Kelud, Indonesia" },
+  { year: 1991.4, lat: 32.8, lon: 130.3, vei: 3, name: "Mount Unzen, Japan" },
+  { year: 1991.4, lat: 15.1, lon: 120.3, vei: 6, name: "Mt. Pinatubo, Philippines" },
+  { year: 1991.6, lat: -45.9, lon: -73.0, vei: 5, name: "Mount Hudson, Chile" },
+  { year: 1992.5, lat: 61.3, lon: -152.3, vei: 4, name: "Mount Spurr, Alaska" },
+  { year: 1993.3, lat: -23.4, lon: -67.7, vei: 4, name: "Láscar, Chile" },
+  { year: 1994.7, lat: -4.2, lon: 152.2, vei: 4, name: "Rabaul, Papua New Guinea" },
+  { year: 1994.7, lat: 56.1, lon: 160.6, vei: 4, name: "Klyuchevskaya Sopka, Russia" },
+  { year: 1995.5, lat: 16.7, lon: -62.2, vei: 3, name: "Soufrière Hills, Montserrat" },
+  { year: 1995.7, lat: -39.3, lon: 175.6, vei: 3, name: "Ruapehu, New Zealand" },
+  { year: 1996.7, lat: 64.5, lon: -17.4, vei: 3, name: "Gjálp, Iceland" },
+  { year: 1998.9, lat: 64.4, lon: -17.3, vei: 3, name: "Grímsvötn, Iceland" },
+  { year: 1999.8, lat: -0.2, lon: -78.6, vei: 3, name: "Guagua Pichincha, Ecuador" },
+  { year: 2000.2, lat: 64.0, lon: -19.7, vei: 3, name: "Hekla, Iceland" },
+  { year: 2000.2, lat: 42.5, lon: 140.8, vei: 3, name: "Usu, Japan" },
+  { year: 2000.5, lat: 34.1, lon: 139.5, vei: 3, name: "Miyakejima, Japan" },
+  { year: 2000.9, lat: 19.0, lon: -98.6, vei: 3, name: "Popocatépetl, Mexico" },
+  { year: 2002.0, lat: -1.5, lon: 29.2, vei: 2, name: "Mount Nyiragongo, DR Congo" },
+  { year: 2002.7, lat: 2.3, lon: 125.4, vei: 4, name: "Ruang, Indonesia" },
+  { year: 2002.8, lat: 37.8, lon: 15.0, vei: 3, name: "Mount Etna, Italy" },
+  { year: 2002.8, lat: -0.1, lon: -77.7, vei: 4, name: "Reventador, Ecuador" },
+  { year: 2004.8, lat: -4.1, lon: 145.0, vei: 4, name: "Manam, Papua New Guinea" },
+  { year: 2004.8, lat: 64.4, lon: -17.3, vei: 3, name: "Grímsvötn, Iceland" },
+  { year: 2006.0, lat: 59.4, lon: -153.4, vei: 3, name: "Augustine, Alaska" },
+  { year: 2006.6, lat: -1.5, lon: -78.4, vei: 3, name: "Tungurahua, Ecuador" },
+  { year: 2006.8, lat: -4.2, lon: 152.2, vei: 4, name: "Rabaul, Papua New Guinea" },
+  { year: 2008.3, lat: -42.8, lon: -72.6, vei: 4, name: "Chaitén, Chile" },
+  { year: 2008.5, lat: 53.4, lon: -168.1, vei: 4, name: "Okmok, Alaska" },
+  { year: 2008.6, lat: 52.2, lon: -175.5, vei: 4, name: "Kasatochi, Alaska" },
+  { year: 2009.2, lat: 60.5, lon: -152.7, vei: 3, name: "Mount Redoubt, Alaska" },
+  { year: 2009.4, lat: 48.1, lon: 153.2, vei: 4, name: "Sarychev Peak, Russia" },
+  { year: 2010.2, lat: 63.6, lon: -19.6, vei: 4, name: "Eyjafjallajökull, Iceland" },
+  { year: 2010.8, lat: -7.5, lon: 110.4, vei: 4, name: "Merapi, Indonesia" },
+  { year: 2011.1, lat: 31.9, lon: 130.9, vei: 3, name: "Shinmoedake, Japan" },
+  { year: 2011.4, lat: 64.4, lon: -17.3, vei: 4, name: "Grímsvötn, Iceland" },
+  { year: 2011.4, lat: -40.6, lon: -72.1, vei: 5, name: "Puyehue-Cordón Caulle, Chile" },
+  { year: 2011.4, lat: 13.4, lon: 41.7, vei: 4, name: "Nabro, Eritrea" },
+  { year: 2012.9, lat: 55.8, lon: 160.3, vei: 4, name: "Tolbachik, Russia" },
+  { year: 2013.7, lat: 3.2, lon: 98.4, vei: 4, name: "Mount Sinabung, Indonesia" },
+  { year: 2014.1, lat: -7.9, lon: 112.3, vei: 4, name: "Kelud, Indonesia" },
+  { year: 2014.7, lat: 35.9, lon: 137.5, vei: 3, name: "Mount Ontake, Japan" },
+  { year: 2015.3, lat: -41.3, lon: -72.6, vei: 4, name: "Calbuco, Chile" },
+  { year: 2017.9, lat: -8.3, lon: 115.5, vei: 3, name: "Mount Agung, Indonesia" },
+  { year: 2018.4, lat: 19.4, lon: -155.3, vei: 3, name: "Kīlauea, Hawaii" },
+  { year: 2018.4, lat: 14.5, lon: -90.9, vei: 3, name: "Fuego, Guatemala" },
+  { year: 2018.9, lat: -6.1, lon: 105.4, vei: 3, name: "Anak Krakatau, Indonesia" },
+  { year: 2019.5, lat: 48.3, lon: 153.2, vei: 4, name: "Raikoke, Russia" },
+  { year: 2019.5, lat: -5.1, lon: 151.3, vei: 4, name: "Ulawun, Papua New Guinea" },
+  { year: 2020.0, lat: 14.0, lon: 121.0, vei: 4, name: "Taal, Philippines" },
+  { year: 2021.3, lat: 13.3, lon: -61.2, vei: 4, name: "La Soufrière, St. Vincent" },
+  { year: 2021.7, lat: 28.6, lon: -17.9, vei: 3, name: "Cumbre Vieja, Spain" },
+  { year: 2021.9, lat: -8.1, lon: 112.9, vei: 4, name: "Semeru, Indonesia" },
+  { year: 2022.0, lat: -20.5, lon: -175.3, vei: 5, name: "Hunga Tonga, Tonga" },
+  { year: 2023.3, lat: 56.7, lon: 161.4, vei: 4, name: "Shiveluch, Russia" },
+  { year: 2024.3, lat: 2.3, lon: 125.4, vei: 4, name: "Ruang, Indonesia" },
+  { year: 2024.8, lat: -8.5, lon: 122.8, vei: 3, name: "Lewotobi Laki-Laki, Indonesia" },
+  { year: 2024.9, lat: 10.4, lon: 123.1, vei: 3, name: "Kanlaon, Philippines" }
+];
+
+
+// Sort chronologically for proper rendering
+VOLCANIC_ERUPTIONS.sort((a, b) => a.year - b.year);
+
+const volcanoGroup = new THREE.Group();
+volcanoGroup.visible = false;
+earthGroup.add(volcanoGroup);
+
+// --- SHARED GEOMETRIES & MATERIALS ---
+
+// 1. Rocky mountain cone (truncated cylinder with vertex-colored lava rim)
+const coneGeo = new THREE.CylinderGeometry(0.28, 1.0, 1.5, 9, 3);
+coneGeo.translate(0, 0.75, 0); // Sit base on the crust
+
+const posAttr = coneGeo.attributes.position;
+const colors = [];
+const rockColor = new THREE.Color(0x3a3230); // Dark volcanic basalt
+const rimColor  = new THREE.Color(0xff3300); // Glowing lava rim
+const tempColor = new THREE.Color();
+
+for (let i = 0; i < posAttr.count; i++) {
+  const y = posAttr.getY(i);
+  const t = y / 1.5;
+
+  if (t > 0.1 && t < 0.95) {
+    const jitter = 0.92 + Math.random() * 0.16;
+    posAttr.setX(i, posAttr.getX(i) * jitter);
+    posAttr.setZ(i, posAttr.getZ(i) * jitter);
+  }
+
+  const lavaFactor = Math.pow(t, 4);
+  tempColor.copy(rockColor).lerp(rimColor, lavaFactor);
+  colors.push(tempColor.r, tempColor.g, tempColor.b);
+}
+coneGeo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+coneGeo.computeVertexNormals();
+
+const baseConeMat = new THREE.MeshStandardMaterial({
+  vertexColors: true,
+  roughness: 0.9,
+  metalness: 0.1,
+  flatShading: true,
+  transparent: true,
+  opacity: 0.9
+});
+
+// 2. Molten lava pool inside the crater
+const craterGeo = new THREE.CircleGeometry(0.26, 9);
+craterGeo.rotateX(-Math.PI / 2);
+craterGeo.translate(0, 1.51, 0);
+
+const craterMat = new THREE.MeshBasicMaterial({ color: 0xffaa00 });
+
+// --- BUILD VOLCANO INSTANCES ---
+const volcanoMeshes = [];
+VOLCANIC_ERUPTIONS.forEach(v => {
+  // Scaled down roughly 50% — tweak 0.09 (VEI range) or 0.03 (minimum size) to dial it in
+  const baseSize = (v.vei / 6) * 0.09 + 0.03;
+
+  // Parent is a THREE.Mesh so v.material.opacity works in animateSplash
+  const mesh = new THREE.Mesh(coneGeo, baseConeMat.clone());
+  mesh.add(new THREE.Mesh(craterGeo, craterMat));
+
+  const pos = latLongToVector3(v.lat, v.lon, EARTH_RADIUS + 0.02);
+  mesh.position.copy(pos);
+
+  // Align volcano to point radially outward from the Earth's center
+  const normal = pos.clone().normalize();
+  mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), normal);
+  mesh.rotateY(Math.random() * Math.PI * 2);
+
+  mesh.scale.setScalar(0.001);
+  mesh.userData = {
+    year: v.year,
+    baseScale: baseSize,
+    active: false,
+    animProgress: 0,
+    spawnCooldown: 0
+  };
+
+  volcanoGroup.add(mesh);
+  volcanoMeshes.push(mesh);
+});
+
+// --- LAVA BLOB PARTICLE POOL (1 draw call for all volcanoes) ---
+const MAX_BLOBS = 450;
+const lavaGeo = new THREE.IcosahedronGeometry(1, 0);
+const lavaMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+const lavaInstancedMesh = new THREE.InstancedMesh(lavaGeo, lavaMat, MAX_BLOBS);
+lavaInstancedMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+lavaInstancedMesh.frustumCulled = false;
+volcanoGroup.add(lavaInstancedMesh);
+
+const lavaDummy = new THREE.Object3D();
+const lavaBlobColors = [
+  new THREE.Color(0xffdd44), // Bright yellow-orange
+  new THREE.Color(0xff6600), // Molten orange
+  new THREE.Color(0xff2200)  // Deep lava red
+];
+
+const lavaPool = Array.from({ length: MAX_BLOBS }, (_, i) => {
+  lavaDummy.scale.setScalar(0);
+  lavaDummy.updateMatrix();
+  lavaInstancedMesh.setMatrixAt(i, lavaDummy.matrix);
+  lavaInstancedMesh.setColorAt(i, lavaBlobColors[i % lavaBlobColors.length]);
+
+  return {
+    active: false,
+    pos: new THREE.Vector3(),
+    vel: new THREE.Vector3(),
+    age: 0,
+    maxAge: 1,
+    baseRadius: 0.01
+  };
+});
+lavaInstancedMesh.instanceMatrix.needsUpdate = true;
+if (lavaInstancedMesh.instanceColor) lavaInstancedMesh.instanceColor.needsUpdate = true;
+
+let lavaPoolCursor = 0;
+const _lavaNormal = new THREE.Vector3();
+const _lavaTangent1 = new THREE.Vector3();
+const _lavaTangent2 = new THREE.Vector3();
+const _lavaUpRef = new THREE.Vector3(0, 1, 0);
+const _lavaAltRef = new THREE.Vector3(1, 0, 0);
+
+function spawnLavaBlob(volcanoMesh) {
+  const blob = lavaPool[lavaPoolCursor];
+  lavaPoolCursor = (lavaPoolCursor + 1) % MAX_BLOBS;
+
+  _lavaNormal.copy(volcanoMesh.position).normalize();
+
+  // Start right inside the crater rim
+  blob.pos.copy(volcanoMesh.position).addScaledVector(_lavaNormal, 1.48 * volcanoMesh.scale.y);
+
+  // Build two axes perpendicular to the surface normal for radial spread
+  const ref = Math.abs(_lavaNormal.y) < 0.9 ? _lavaUpRef : _lavaAltRef;
+  _lavaTangent1.crossVectors(_lavaNormal, ref).normalize();
+  _lavaTangent2.crossVectors(_lavaNormal, _lavaTangent1).normalize();
+
+  const scaleFactor = volcanoMesh.userData.baseScale / 0.1;
+  const angle = Math.random() * Math.PI * 2;
+  const upSpeed = (0.45 + Math.random() * 0.35) * scaleFactor;
+  const spreadSpeed = (0.08 + Math.random() * 0.18) * scaleFactor;
+
+  blob.vel.copy(_lavaNormal).multiplyScalar(upSpeed)
+    .addScaledVector(_lavaTangent1, Math.cos(angle) * spreadSpeed)
+    .addScaledVector(_lavaTangent2, Math.sin(angle) * spreadSpeed);
+
+  blob.active = true;
+  blob.age = 0;
+  blob.maxAge = 0.7 + Math.random() * 0.4;
+  blob.baseRadius = 0.13 * volcanoMesh.userData.baseScale;
+}
+
+let lastLavaTime = performance.now();
+function updateLavaBlobs() {
+  const now = performance.now();
+  const dt = Math.min((now - lastLavaTime) * 0.001, 0.05);
+  lastLavaTime = now;
+
+  if (!volcanoGroup.visible) return;
+
+  const gravity = 1.65;
+  let needsUpdate = false;
+
+  for (let i = 0; i < MAX_BLOBS; i++) {
+    const b = lavaPool[i];
+    if (!b.active) continue;
+
+    needsUpdate = true;
+    b.age += dt;
+
+    // Pull radially inward toward Earth's center (0, 0, 0)
+    _lavaNormal.copy(b.pos).normalize();
+    b.vel.addScaledVector(_lavaNormal, -gravity * dt);
+    b.pos.addScaledVector(b.vel, dt);
+
+    if (b.age >= b.maxAge || b.pos.length() <= EARTH_RADIUS + 0.02) {
+      b.active = false;
+      lavaDummy.scale.setScalar(0);
+    } else {
+      const lifeRatio = 1 - (b.age / b.maxAge);
+      lavaDummy.position.copy(b.pos);
+      lavaDummy.rotation.set(b.age * 4, b.age * 3, 0);
+      lavaDummy.scale.setScalar(b.baseRadius * (0.4 + 0.6 * lifeRatio));
+    }
+
+    lavaDummy.updateMatrix();
+    lavaInstancedMesh.setMatrixAt(i, lavaDummy.matrix);
+  }
+
+  if (needsUpdate) {
+    lavaInstancedMesh.instanceMatrix.needsUpdate = true;
+  }
+}
+
 // WEBGL CONSTRUCTORS FOR NEW OVERLAYS
 const plateGroup = new THREE.Group();
 plateGroup.visible = false;
@@ -3153,6 +3580,49 @@ const quakeHudContainer = document.getElementById('quake-timeline-hud');
 ['pointerdown', 'pointerup', 'pointermove', 'click', 'dblclick'].forEach(evt => {
   quakeHudContainer.addEventListener(evt, (e) => e.stopPropagation());
 });
+
+let volcanoesActive = false;
+let volcanoPlayback = false;
+let volcanoCurrentYear = 1900.0;
+
+document.getElementById('toggle-volcanoes').addEventListener('click', function() {
+  volcanoesActive = !volcanoesActive;
+  volcanoGroup.visible = volcanoesActive;
+  this.classList.toggle('text-slate-400');
+  this.classList.toggle('text-orange-400');
+  
+  const hud = document.getElementById('volcano-timeline-hud');
+  if (volcanoesActive) {
+    hud.classList.remove('hidden');
+    setTimeout(() => hud.classList.remove('opacity-0'), 50);
+  } else {
+    hud.classList.add('opacity-0');
+    volcanoPlayback = false;
+    document.getElementById('volcano-play-icon').classList.remove('hidden');
+    document.getElementById('volcano-pause-icon').classList.add('hidden');
+    setTimeout(() => hud.classList.add('hidden'), 300);
+  }
+});
+
+document.getElementById('volcano-play-btn').addEventListener('click', (e) => {
+  e.stopPropagation();
+  volcanoPlayback = !volcanoPlayback;
+  document.getElementById('volcano-play-icon').classList.toggle('hidden', volcanoPlayback);
+  document.getElementById('volcano-pause-icon').classList.toggle('hidden', !volcanoPlayback);
+  if (volcanoPlayback && volcanoCurrentYear >= 2025) volcanoCurrentYear = 1900; 
+});
+
+document.getElementById('volcano-slider').addEventListener('input', (e) => {
+  volcanoCurrentYear = parseFloat(e.target.value);
+  document.getElementById('volcano-current-year').innerText = `Year: ${volcanoCurrentYear.toFixed(2)}`;
+});
+
+// Prevent orbit controls from jumping when interacting with the volcano slider
+const volcanoHudContainer = document.getElementById('volcano-timeline-hud');
+['pointerdown', 'pointerup', 'pointermove', 'click', 'dblclick'].forEach(evt => {
+  volcanoHudContainer.addEventListener(evt, (e) => e.stopPropagation());
+});
+
 
    const cloudGeometry = new THREE.SphereGeometry(EARTH_RADIUS * 1.018, 64, 64);
     const cloudMaterial = new THREE.MeshStandardMaterial({
@@ -3418,9 +3888,9 @@ const quakeHudContainer = document.getElementById('quake-timeline-hud');
       document.getElementById('welcome-modal').classList.add('opacity-0', 'pointer-events-none');
     });
 
-   
+   let splashAnimId = null;
     function animateSplash(currentTime) {
-  requestAnimationFrame(animateSplash);
+  splashAnimId = requestAnimationFrame(animateSplash);
 
   if (document.getElementById('splash-view').classList.contains('hidden')) return;
 
@@ -3439,7 +3909,6 @@ const quakeHudContainer = document.getElementById('quake-timeline-hud');
     }
   }
   
-  // This chunk (controls, labels, and telemetry) was accidentally deleted!
   splashControls.update();
   updatePinLabelsPosition();
 
@@ -3465,8 +3934,7 @@ const quakeHudContainer = document.getElementById('quake-timeline-hud');
       document.getElementById('quake-slider').value = quakeCurrentYear;
       document.getElementById('quake-current-year').innerText = `Year: ${quakeCurrentYear.toFixed(2)}`;
     }
-
-    // 2. Animate meshes independently of timeline playback
+ // 2. Animate meshes independently of timeline playback
     quakeMeshes.forEach(mesh => {
       const data = mesh.userData;
 
@@ -3509,6 +3977,73 @@ const quakeHudContainer = document.getElementById('quake-timeline-hud');
     });
   }
 
+
+
+// VOLCANO TIMELAPSE PHYSICS
+  if (volcanoesActive) {
+    if (volcanoPlayback) {
+      volcanoCurrentYear += 0.15; // 10x faster progression since it spans 125 years
+      if (volcanoCurrentYear >= 2025.0) {
+        volcanoCurrentYear = 2025.0;
+        volcanoPlayback = false;
+        document.getElementById('volcano-play-icon').classList.remove('hidden');
+        document.getElementById('volcano-pause-icon').classList.add('hidden');
+      }
+      document.getElementById('volcano-slider').value = volcanoCurrentYear;
+      document.getElementById('volcano-current-year').innerText = `Year: ${volcanoCurrentYear.toFixed(2)}`;
+    }
+
+   volcanoMeshes.forEach(mesh => {
+    const data = mesh.userData;
+
+    if (volcanoCurrentYear >= data.year) {
+      data.active = true;
+    } else {
+      data.active = false;
+      data.animProgress = 0;
+      mesh.scale.setScalar(0.001);
+      mesh.material.opacity = 0;
+    }
+
+    if (data.active) {
+      if (data.animProgress < 1.0) {
+        data.animProgress += 0.03;
+      }
+      if (data.animProgress > 1.0) data.animProgress = 1.0;
+
+      let currentScale = data.baseScale;
+      let currentOpacity = 0.9;
+
+      if (data.animProgress < 1.0) {
+        // Explosive growth phase
+        const pop = Math.sin(data.animProgress * Math.PI);
+        currentScale = data.baseScale * (1 + (pop * 1.5));
+        currentOpacity = 1.0;
+        mesh.material.color.setHex(0xffea00); // Superheated flash
+      } else {
+        // Settled phase (leaves a dormant mountain)
+        currentScale = data.baseScale * 0.8;
+        currentOpacity = 0.7;
+        mesh.material.color.setHex(0x9a3412); // Cooled rust/orange
+      }
+
+      mesh.scale.setScalar(Math.max(0.001, currentScale));
+      mesh.material.opacity = currentOpacity;
+
+      // Spew lava blobs once the volcano finishes popping up
+      if (data.animProgress >= 1 && currentOpacity > 0.35) {
+        data.spawnCooldown -= 0.016;
+        if (data.spawnCooldown <= 0) {
+          spawnLavaBlob(mesh);
+          data.spawnCooldown = 0.14 + Math.random() * 0.22;
+        }
+      }
+    }
+  });
+
+  updateLavaBlobs();
+}
+   
   splashRenderer.render(splashScene, splashCamera);
 }
     function onSplashWindowResize() {
@@ -3524,6 +4059,13 @@ const quakeHudContainer = document.getElementById('quake-timeline-hud');
 
     // Start Splash Animation
     animateSplash(performance.now());
+// Auto-trigger welcome modal on initial site load
+window.addEventListener('DOMContentLoaded', () => {
+  // 500ms delay allows the globe to render before the modal fades in
+  setTimeout(() => {
+    document.getElementById('welcome-modal').classList.remove('opacity-0', 'pointer-events-none');
+  }, 500);
+});
 
 
     /* =========================================================================
@@ -4399,7 +4941,10 @@ const quakeHudContainer = document.getElementById('quake-timeline-hud');
     /* =========================================================================
        SCENE BUILDERS & BOUNDARY SWITCHER
        ========================================================================= */
-   function clearActiveBoundary() {
+   function clearActiveBoundary() {if (renderer) {
+    renderer.renderLists.dispose();
+  }
+
   if (typeof hideTemperatureInspectorUI === 'function') hideTemperatureInspectorUI();
   if (typeof hideAgeInspectorUI === 'function') hideAgeInspectorUI();
   if (typeof hideHotspotCard === 'function') hideHotspotCard();
@@ -4474,7 +5019,7 @@ const quakeHudContainer = document.getElementById('quake-timeline-hud');
       applyTogglesToActiveGroup();
     }
 
-    // 1. SUBDUCTION ZONE BUILDER (INTEGRATED FULL SPECIFICATION)
+   // 1. SUBDUCTION ZONE BUILDER (INTEGRATED FULL SPECIFICATION)
     function buildOceanContConvScene() {
       hideAgeInspectorUI();
       const boundaryGroup = new THREE.Group();
@@ -4494,7 +5039,7 @@ const quakeHudContainer = document.getElementById('quake-timeline-hud');
       const descEl = document.getElementById('boundary-desc');
       if (descEl) descEl.innerText = "Dense oceanic basalt subducts beneath buoyant continental crust, feeding arc volcanism.";
       const statusText = document.getElementById('status-text');
-      if (statusText) statusText.innerText = "▶ Subduction active — Dynamic slab melting, magma conduits, and explosive eruption active.";
+      if (statusText) statusText.innerText = "▶ Subduction active — Denser crust subducts under less-dense crust, leading to volcanic activity";
 
       showTemperatureInspectorUI();
 
@@ -4597,6 +5142,19 @@ const quakeHudContainer = document.getElementById('quake-timeline-hud');
       const capMesh = new THREE.Mesh(capGeo, mats.granite);
       capMesh.position.set(6, 5.45, 0);
       volcanoGroup.add(capMesh);
+
+      // Solid glowing lava pool filling the crater top after cap blows off
+const craterPoolGeo = new THREE.CircleGeometry(0.58, 24);
+craterPoolGeo.rotateX(-Math.PI / 2);
+const craterPoolMat = mats.lava.clone();
+craterPoolMat.emissiveIntensity = 2.6;
+craterPoolMat.polygonOffset = true;
+craterPoolMat.polygonOffsetFactor = -8;
+craterPoolMat.polygonOffsetUnits = -8;
+const craterPoolMesh = new THREE.Mesh(craterPoolGeo, craterPoolMat);
+craterPoolMesh.position.set(6, 5.11, 0);
+craterPoolMesh.visible = false;
+volcanoGroup.add(craterPoolMesh);
 
       const lavaFlowGroup = new THREE.Group();
       lavaFlowGroup.visible = false;
@@ -4861,9 +5419,9 @@ const quakeHudContainer = document.getElementById('quake-timeline-hud');
         plumeGroup.name = "plumeGroup";
 
         const chamberGeo = new THREE.SphereGeometry(1.3, 32, 24);
-        chamberGeo.scale(1.3, 0.75, 0.3);
+        chamberGeo.scale(1.55, 0.95, 0.35);
         const chamberMesh = new THREE.Mesh(chamberGeo, plumeMat);
-        chamberMesh.position.set(6.0, -0.4, zPos);
+        chamberMesh.position.set(6.0, 0.4, zPos);
         chamberMesh.name = "crossSectionCutaway";
         chamberMesh.visible = false;
         plumeGroup.add(chamberMesh);
@@ -5256,7 +5814,7 @@ const quakeHudContainer = document.getElementById('quake-timeline-hud');
         plumeSystems.forEach(ps => {
           if (chamberProgress > 0) {
             ps.chamberMesh.visible = true;
-            ps.chamberMesh.scale.set(1.3 * chamberProgress, 0.75 * chamberProgress, 0.3 * chamberProgress);
+            ps.chamberMesh.scale.set(1.55 * chamberProgress, 0.95 * chamberProgress, 0.35 * chamberProgress);
           } else {
             ps.chamberMesh.visible = false;
           }
@@ -5269,10 +5827,14 @@ const quakeHudContainer = document.getElementById('quake-timeline-hud');
         eruptionParticlesGroup.visible = isErupting;
         rockGroup.visible = isErupting;
 
-        if (isErupting) {
-          const pErupt = (p - eruptStart) / (1.0 - eruptStart);
-          
-          capMesh.visible = false;
+       if (isErupting) {
+  const pErupt = (p - eruptStart) / (1.0 - eruptStart);
+
+  capMesh.visible = false;
+  craterPoolMesh.visible = true;
+  const poolPulse = 1.0 + Math.sin(animTimer * 10) * 0.04;
+  const poolAppear = Math.min(1.0, pErupt * 4.0);
+  craterPoolMesh.scale.set(poolAppear * poolPulse, 1.0, poolAppear * poolPulse);
 
           lavaFlowGroup.children.forEach(flow => {
             flow.scale.set(1.0, Math.min(1.0, pErupt * 1.5), 1.0);
@@ -5446,15 +6008,16 @@ const quakeHudContainer = document.getElementById('quake-timeline-hud');
             }
           });
         } else {
-          capMesh.visible = true;
-          capMesh.position.set(6.0, 5.45, 0.0);
-          capMesh.rotation.set(0, 0, 0);
+  capMesh.visible = true;
+  capMesh.position.set(6.0, 5.45, 0.0);
+  capMesh.rotation.set(0, 0, 0);
+  craterPoolMesh.visible = false;
 
-          splashParticles.forEach(sp => {
-            sp.group.visible = false;
-          });
-          splashGroup.visible = false;
-        }
+  splashParticles.forEach(sp => {
+    sp.group.visible = false;
+  });
+  splashGroup.visible = false;
+}
 
         const hasConduitsStarted = p >= conduitTrigger;
         ashParticlesGroup.visible = hasConduitsStarted;
@@ -5492,6 +6055,7 @@ const quakeHudContainer = document.getElementById('quake-timeline-hud');
       applyTogglesToActiveGroup();
     }
 
+
   /* =========================================================================
    6. CONTINENTAL COLLISION
    ========================================================================= */
@@ -5501,6 +6065,8 @@ function buildContContConvScene() {
   const boundaryGroup = new THREE.Group();
   animationCallbacks = [];
   document.getElementById('boundary-title').innerText = "Continental-Continental Collision";
+document.getElementById('boundary-desc').innerText = "Two buoyant continental plates collide and push crust upward into high mountain ranges.";
+document.getElementById('status-text').innerText = "▶ Continental collision active — Crust thickens and uplifts into mountains.";
 
   // 1. Smooth hot mantle texture generator
   function createSmoothHotMantleMaterial() {
@@ -6133,7 +6699,7 @@ function buildContContConvScene() {
       const rateEl = document.getElementById('plate-rate-tag');
       if (rateEl) rateEl.innerText = "Rate: ~10 cm/yr";
       const descEl = document.getElementById('boundary-desc');
-      if (descEl) descEl.innerText = "Oceanic plates pull apart; ascending asthenosphere undergoes decompression melting to form new ocean crust.";
+      if (descEl) descEl.innerText = "Oceanic plates pull apart; ascending asthenosphere undergoes melting to form new ocean crust.";
       const statusText = document.getElementById('status-text');
       if (statusText) statusText.innerText = "▶ Spreading active — New oceanic basaltic crust generates at mid-ocean ridge axis.";
 
@@ -6284,6 +6850,10 @@ function buildContContConvScene() {
 
       // 9. ROTATING MANTLE CONVECTION ARROWS
       const convectionGroup = new THREE.Group();
+      
+      // CRITICAL FIX: Named "convectionGroup" to match toggleConvection()
+      convectionGroup.name = "convectionGroup"; 
+      
       const numArrowsPerCell = 6;
       const leftCellArrows = [], rightCellArrows = [], leftCellArrowsBack = [], rightCellArrowsBack = [];
 
@@ -6304,6 +6874,7 @@ function buildContContConvScene() {
         const arrowRB = createConvectionArrowMesh(); convectionGroup.add(arrowRB);
         rightCellArrowsBack.push({ mesh: arrowRB, offset: (i / numArrowsPerCell) * Math.PI * 2 });
       }
+      
       boundaryGroup.add(convectionGroup);
 
       // 10. HOTSPOT PINS & CLICK HANDLERS
@@ -6609,8 +7180,8 @@ function buildContDivergScene() {
   document.getElementById('boundary-type-tag').className = "px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-cyan-500/20 text-cyan-300 border border-cyan-500/30";
   document.getElementById('boundary-title').innerText = "Continental Rift Valley";
   document.getElementById('plate-rate-tag').innerText = "Rate: ~2 cm/yr";
-  document.getElementById('boundary-desc').innerText = "Extensional stress pulls continental landmass apart, dropping central graben blocks to form rift valleys.";
-  document.getElementById('status-text').innerText = "▶ Rifting active — Continental crust thins and fractures into dropping graben valleys.";
+  document.getElementById('boundary-desc').innerText = "Extensional stress pulls continental landmass apart, dropping continental blocks to form rift valleys.";
+  document.getElementById('status-text').innerText = "▶ Rifting active — Continental crust thins and fractures into dropping valleys.";
 
   // 1. Clipping Planes
   const clipBelowMantleTop = new THREE.Plane(new THREE.Vector3(0, -1, 0), -1.19);
@@ -7054,7 +7625,7 @@ function buildContDivergScene() {
 
   // Hotspot Pins
   createHotspotPin('rift-valley', new THREE.Vector3(0, 1.85, 0), "Rift Lake");
-  createHotspotPin('normal-fault', new THREE.Vector3(-1.9, 0.5, 0), "Normal Fault Scarp");
+  createHotspotPin('normal-fault', new THREE.Vector3(-1.9, 0.5, 0), "Normal Fault");
 
   // Dynamic Animation Update Loop
   let shakeTimer = 0;
@@ -7250,7 +7821,7 @@ function buildContDivergScene() {
           hud.id = 'stress-hud-container';
           hud.innerHTML = `
             <div class="stress-header">
-              <span class="stress-title">Crustal Strain / Strength</span>
+              <span class="stress-title">Crustal Strain</span>
               <span id="stress-val" class="stress-val">0%</span>
             </div>
             <div class="stress-bar-bg">
@@ -8239,7 +8810,7 @@ function buildContDivergScene() {
       title: 'Deep Mantle Plume',
       category: 'Thermal Anomaly',
       icon: '🔥',
-      desc: 'A buoyant column of exceptionally hot, solid mantle material rising from near the core-mantle boundary (~2,900 km deep). As it ascends into lower-pressure regions near the lithosphere, decompression melting produces basaltic magma.',
+      desc: 'A buoyant column of exceptionally hot, solid mantle material rising from near the core-mantle boundary (~2,900 km deep). As it ascends into lower-pressure regions near the lithosphere, melting produces basaltic magma.',
       location: 'Hawaiian Hotspot (Core-Mantle Boundary)',
       rockType: 'Tholeiitic Basalt / Peridotite',
       stressType: 'Thermal Upwelling / Buoyancy'
@@ -8275,15 +8846,15 @@ function buildContDivergScene() {
   title: 'Hydrothermal Vent',
   category: 'Geothermal System',
   icon: '♨️',
-  desc: 'Seawater percolates through fissures in the oceanic crust, becomes superheated by underlying magma chambers, and dissolves minerals from surrounding rock. Upon spewing back into the freezing seabed, minerals precipitate into black or white smoker chimneys that support chemosynthetic ecosystems.',
+  desc: 'Cold ocean water seeps into cracks in the seafloor, gets superheated by magma, and absorbs minerals from the rock. When this mineral-rich water blasts back into the freezing ocean, the minerals harden into tall chimney vents ("black" or "white" smokers) that support unique deep-sea life without sunlight.',
   location: 'Mid-Ocean Ridge Axis (e.g., Mid-Atlantic Ridge / East Pacific Rise)',
   rockType: 'Polymetallic Sulfides (Pyrite, Chalcopyrite) / Basalt',
   stressType: 'Hydrothermal Convection / Tectonic Extension'
 },
       'ocean-trench': { title: "Deep Ocean Trench", category: "Geological Feature", icon: "🌊", desc: "Deep depression where subducting plate bends into mantle.", location: "Peru-Chile Trench", rockType: "Basalt & Sediment", stressType: "Compression" },
-      'subducting-slab': { title: "Subducting Slab", category: "Plate Mechanics", icon: "📉", desc: "Cold, dense oceanic lithosphere sinks into the warmer asthenosphere.", location: "Cascadia Zone", rockType: "Metamorphosed Basalt", stressType: "Gravitational Pull" },
+      'subducting-slab': { title: "Subducting Slab", category: "Plate Mechanics", icon: "📉", desc: "Cold, dense oceanic lithosphere sinks into the warmer asthenosphere.", location: "Cascadia Zone - Pacific Northwest Coast, North America", rockType: "Metamorphosed Basalt", stressType: "Gravitational Pull" },
       'magma-plumes': { title: "Rising Magma Plumes", category: "Volcanic Conduit", icon: "🔥", desc: "Buoyant magma plumes rising through mantle asthenosphere into crustal chamber.", location: "Andes Subduction Arc", rockType: "Partial Melt / Andesitic Magma", stressType: "Thermal Buoyancy" },
-      'volcanic-arc': { title: "Continental Volcanic Arc", category: "Volcanic Feature", icon: "🌋", desc: "Chain of volcanoes formed above subducting slab melting zone.", location: "Andes Mountain Range", rockType: "Andesite & Granite", stressType: "Compression" },
+      'volcanic-arc': { title: "Oceanic Volcanic Arc", category: "Volcanic Feature", icon: "🌋", desc: "Chain of volcanoes formed above subducting slab melting zone.", location: "Andes Mountain Range", rockType: "Andesite & Granite", stressType: "Compression" },
       'himalayas-fold': { title: "Fold Mountain Range", category: "Tectonic Uplift", icon: "🏔️", desc: "Crumpled crust uplifted during continental collision.", location: "Himalayas", rockType: "Granite & Schist", stressType: "Extreme Compression" },
       'mid-ridge': { title: "Mid-Ocean Ridge Rift Axis", category: "Divergent Spreading", icon: "🌊", desc: "Plates pull apart, allowing mantle upwelling to form fresh ocean floor.", location: "Mid-Atlantic Ridge", rockType: "Basalt & Gabbro", stressType: "Tension" },
       'rift-valley': { title: "Continental Rift Graben", category: "Extensional Faulting", icon: "🏜️", desc: "Tensional forces pull continental crust apart, dropping central blocks.", location: "East African Rift", rockType: "Basalt & Sediments", stressType: "Tension" },
@@ -8354,18 +8925,77 @@ function buildContDivergScene() {
       document.getElementById('hotspot-modal').classList.add('opacity-0', 'pointer-events-none');
     }
 
-    // Quiz Questions
+   // Quiz Questions (8th Grade Ohio Science - Plate Tectonics)
     const quizQuestions = [
-      { question: "What primary mechanism drives oceanic crust to sink at subduction zones?", options: ["Flux melting", "Gravitational pull on cold, dense crust (Slab Pull)", "Shear friction", "Thermal expansion"], correct: 1, explanation: "Slab pull occurs because aged oceanic lithosphere cools, becomes denser, and sinks into the mantle." },
-      { question: "Why do fold mountains form during continental collisions?", options: ["Low-density continental plates resist subduction and crumple upward", "Continental crust is too thin", "Convection pulls downward", "Transform shear prevents subduction"], correct: 0, explanation: "Buoyant continental crust cannot easily subduct, causing extreme crustal folding." },
-      { question: "What stress dominates at divergent plate boundaries?", options: ["Compressional stress", "Shear stress", "Tensional stress", "Rotational stress"], correct: 2, explanation: "Divergent boundaries experience tensional stress as plates pull apart." }
+      {
+        question: "Which type of stress pulls Earth's crust apart at a divergent plate boundary?",
+        options: ["Compressional stress", "Shear stress", "Tensional stress", "Rotational stress"],
+        correct: 2,
+        explanation: "Tensional stress stretches and pulls rocks apart as two tectonic plates move away from each other."
+      },
+      {
+        question: "Why does an oceanic plate sink beneath a continental plate at a subduction zone?",
+        options: ["Oceanic crust is thicker than continental crust", "Oceanic crust is denser than continental crust", "Continental crust has a higher temperature", "Ocean water pushes the plate downward"],
+        correct: 1,
+        explanation: "Oceanic crust is made mostly of dense basalt, so it sinks beneath the less-dense granitic continental crust."
+      },
+      {
+        question: "What process drives the slow circular movement of hot and cool rock inside Earth's mantle?",
+        options: ["Mantle convection", "Magnetic reversal", "Coastal erosion", "Atmospheric pressure"],
+        correct: 0,
+        explanation: "Hotter, less-dense mantle rock rises while cooler, denser rock sinks, creating convection currents that help move tectonic plates."
+      },
+      {
+        question: "When two continental plates collide head-on, why do tall fold mountains form instead of one plate sinking deeply?",
+        options: ["Continental crust melts before reaching the boundary", "Transform faults block all vertical movement", "Both continental plates are too buoyant to subduct easily", "The mantle stops moving beneath continents"],
+        correct: 2,
+        explanation: "Because both continental plates have low density and high buoyancy, neither subducts easily, so the crust crumples and folds upward."
+      },
+      {
+        question: "What feature commonly forms on the ocean floor right where one tectonic plate bends and sinks beneath another?",
+        options: ["Mid-ocean ridge", "Deep ocean trench", "Rift valley", "Abyssal plain"],
+        correct: 1,
+        explanation: "A deep ocean trench forms along the subduction zone where the descending plate bends downward into the mantle."
+      },
+      {
+        question: "Which type of plate boundary is mainly associated with plates sliding horizontally past one another and causing shallow earthquakes?",
+        options: ["Divergent boundary", "Continental collision boundary", "Subduction boundary", "Transform boundary"],
+        correct: 3,
+        explanation: "At transform boundaries, plates grind past each other horizontally, building up friction that releases as shallow earthquakes."
+      },
+      {
+        question: "How does slab pull help move a tectonic plate?",
+        options: ["Rising magma pushes plates apart at the surface", "Cold, dense sinking lithosphere pulls the rest of the plate behind it", "Ocean currents drag the top of the crust", "Earth's rotation spins plates toward the equator"],
+        correct: 1,
+        explanation: "As oceanic lithosphere ages and cools, it becomes denser and sinks at a subduction zone, pulling the trailing plate along."
+      },
+      {
+        question: "Why does volcanic activity often occur in a line or arc parallel to an oceanic-continental convergent boundary?",
+        options: ["Water and heat from the subducting plate help melt overlying mantle rock to form magma", "Friction from sliding plates melts surface sand", "Diverging plates expose the outer core directly", "Erosion carves vents straight down to the inner core"],
+        correct: 0,
+        explanation: "Fluids released from the subducting oceanic plate lower the melting point of the mantle above it, producing magma that rises to form volcanoes."
+      },
+      {
+        question: "When two oceanic plates converge, which plate typically subducts beneath the other?",
+        options: ["The younger, warmer, less-dense oceanic plate", "The plate moving toward the east", "The older, cooler, denser oceanic plate", "The plate with more volcanic islands"],
+        correct: 2,
+        explanation: "Older oceanic lithosphere has cooled longer and become denser, causing it to sink beneath younger, warmer oceanic crust."
+      },
+      {
+        question: "If geologists measure two tectonic plates moving toward each other at a rate of 6 cm/yr, how far would their relative convergence reach after 100 years if the rate stayed constant?",
+        options: ["0.6 m", "6 m", "60 m", "600 m"],
+        correct: 1,
+        explanation: "Multiplying 6 cm/yr by 100 years gives 600 cm, which equals 6 meters (600 cm ÷ 100 cm/m = 6 m)."
+      }
     ];
 
     let currentQuizIdx = 0;
     let quizScore = 0;
+    let questionAnswered = false;
 
     function openQuizModal() {
-      currentQuizIdx = 0; quizScore = 0;
+      currentQuizIdx = 0;
+      quizScore = 0;
       loadQuizQuestion();
       document.getElementById('quiz-modal').classList.remove('opacity-0', 'pointer-events-none');
     }
@@ -8375,6 +9005,7 @@ function buildContDivergScene() {
     }
 
     function loadQuizQuestion() {
+      questionAnswered = false;
       const q = quizQuestions[currentQuizIdx];
       document.getElementById('quiz-progress-text').innerText = `Question ${currentQuizIdx + 1} of ${quizQuestions.length}`;
       document.getElementById('quiz-score-text').innerText = `Score: ${quizScore}`;
@@ -8385,18 +9016,103 @@ function buildContDivergScene() {
 
       q.options.forEach((opt, idx) => {
         const btn = document.createElement('button');
-        btn.className = 'w-full text-left p-2.5 rounded-lg border text-xs font-medium bg-slate-800/60 border-slate-700/80 text-slate-200 hover:bg-slate-800 flex items-center space-x-2 transition';
-        btn.onclick = () => {
-          if (idx === q.correct) quizScore++;
-          if (currentQuizIdx < quizQuestions.length - 1) { currentQuizIdx++; loadQuizQuestion(); }
-          else { closeQuizModal(); alert(`Quiz Complete! Final Score: ${quizScore}/${quizQuestions.length}`); }
-        };
-        btn.innerHTML = `<span class="w-5 h-5 rounded-full bg-slate-700/80 flex items-center justify-center text-[10px] font-mono">${String.fromCharCode(65 + idx)}</span><span>${opt}</span>`;
+        btn.className = 'w-full text-left p-2.5 rounded-lg border text-xs font-medium bg-slate-800/60 border-slate-700/80 text-slate-200 hover:bg-slate-800 flex items-center justify-between transition duration-200';
+        btn.innerHTML = `
+          <span class="flex items-center space-x-2">
+            <span class="option-badge w-5 h-5 rounded-full bg-slate-700/80 flex items-center justify-center text-[10px] font-mono shrink-0">${String.fromCharCode(65 + idx)}</span>
+            <span>${opt}</span>
+          </span>
+          <span class="option-status text-xs font-bold"></span>
+        `;
+
+        btn.onclick = () => handleQuizAnswer(idx);
         container.appendChild(btn);
       });
     }
 
-    function nextQuizQuestion() { if (currentQuizIdx < quizQuestions.length - 1) { currentQuizIdx++; loadQuizQuestion(); } }
+    function handleQuizAnswer(selectedIdx) {
+      if (questionAnswered) return;
+      questionAnswered = true;
+
+      const q = quizQuestions[currentQuizIdx];
+      const isCorrect = selectedIdx === q.correct;
+      if (isCorrect) {
+        quizScore++;
+        document.getElementById('quiz-score-text').innerText = `Score: ${quizScore}`;
+      }
+
+      const container = document.getElementById('quiz-options-container');
+      const buttons = container.querySelectorAll('button');
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove('hover:bg-slate-800');
+        const badge = btn.querySelector('.option-badge');
+        const status = btn.querySelector('.option-status');
+
+        if (idx === q.correct) {
+          btn.className = 'w-full text-left p-2.5 rounded-lg border text-xs font-semibold bg-emerald-500/20 border-emerald-400 text-emerald-200 flex items-center justify-between shadow-md shadow-emerald-500/10 scale-[1.01] transition duration-200';
+          badge.className = 'option-badge w-5 h-5 rounded-full bg-emerald-500 text-slate-950 flex items-center justify-center text-[11px] font-bold shrink-0';
+          badge.innerText = '✓';
+          status.innerText = 'Correct!';
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.className = 'w-full text-left p-2.5 rounded-lg border text-xs font-medium bg-rose-500/20 border-rose-400 text-rose-200 flex items-center justify-between transition duration-200';
+          badge.className = 'option-badge w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-[11px] font-bold shrink-0';
+          badge.innerText = '✕';
+          status.innerText = 'Incorrect';
+        } else {
+          btn.classList.add('opacity-50');
+        }
+      });
+
+      const feedbackBox = document.createElement('div');
+      feedbackBox.className = `mt-3 p-3 rounded-lg border text-xs ${isCorrect ? 'bg-emerald-950/50 border-emerald-500/40 text-emerald-100' : 'bg-slate-800/90 border-slate-600 text-slate-200'}`;
+      feedbackBox.innerHTML = `
+        <div class="font-bold mb-1 ${isCorrect ? 'text-emerald-300' : 'text-amber-300'}">
+          ${isCorrect ? '✓ Nice job!' : 'Not quite:'}
+        </div>
+        <p class="leading-relaxed text-slate-300">${q.explanation}</p>
+      `;
+      container.appendChild(feedbackBox);
+    }
+
+    function showQuizResults() {
+      const percent = Math.round((quizScore / quizQuestions.length) * 100);
+      document.getElementById('quiz-progress-text').innerText = 'Quiz Complete!';
+      document.getElementById('quiz-question-text').innerText = `You scored ${quizScore} out of ${quizQuestions.length} (${percent}%)`;
+
+      const container = document.getElementById('quiz-options-container');
+      container.innerHTML = `
+        <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700 text-center space-y-3">
+          <div class="text-2xl font-extrabold ${percent >= 70 ? 'text-emerald-400' : 'text-sky-300'}">
+            ${percent >= 80 ? 'Master Geologist!' : percent >= 60 ? 'Solid Work!' : 'Keep Practicing!'}
+          </div>
+          <p class="text-xs text-slate-300">
+            ${percent >= 80
+              ? 'You have a strong grasp of plate boundaries, density, and mantle convection.'
+              : 'Review the simulation boundary modes and try again to boost your score.'}
+          </p>
+          <div class="flex gap-2 pt-1">
+            <button onclick="openQuizModal()" class="flex-1 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">
+              Retake Quiz
+            </button>
+            <button onclick="closeQuizModal()" class="flex-1 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-semibold text-xs transition">
+              Back to Lab
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function nextQuizQuestion() {
+      if (currentQuizIdx < quizQuestions.length - 1) {
+        currentQuizIdx++;
+        loadQuizQuestion();
+      } else {
+        showQuizResults();
+      }
+    }
+
     function prevQuizQuestion() { if (currentQuizIdx > 0) { currentQuizIdx--; loadQuizQuestion(); } }
 
     function togglePlayPause() {
@@ -9133,6 +9849,9 @@ function buildOceanOceanConvScene() {
   if (tagEl) tagEl.innerText = "Oceanic-Oceanic Convergent";
   const titleEl = document.getElementById('boundary-title');
   if (titleEl) titleEl.innerText = "Oceanic-Oceanic Convergent Boundary";
+document.getElementById('boundary-desc').innerText = "Two oceanic plates converge, with the denser plate sinking beneath the other to form a trench and volcanic islands.";
+document.getElementById('status-text').innerText = "▶ Oceanic-oceanic convergence active — Trench and volcanic island arc forming.";
+
 
   showTemperatureInspectorUI();
 
@@ -10986,9 +11705,9 @@ function buildHotspotScene() {
   const rateEl = document.getElementById('plate-rate-tag');
   if (rateEl) rateEl.innerText = "Plate Drift: ~8 cm/yr Westward";
   const descEl = document.getElementById('boundary-desc');
-  if (descEl) descEl.innerText = "An intraplate mantle hotspot occurs when a stationary plume of superheated mantle material rises from deep within the Earth, melting through an overlying tectonic plate. As the plate drifts over the fixed thermal plume, it creates a linear chain of volcanic islands and underwater seamounts that gradually age and erode over time.";
+  if (descEl) descEl.innerText = "An intraplate mantle hotspot occurs when a stationary plume of superheated mantle material rises from deep within the Earth.";
   const statusText = document.getElementById('status-text');
-  if (statusText) statusText.innerText = "▶ Seismic activity triggers as islands breach; Island 1 blooms green; Island 2 erodes & splashes; Island 3 drowns; Island 4 dissolves; Island 5 erupts with seismic rumble at 75%.";
+  if (statusText) statusText.innerText = "▶ Hotspot Active - As the plate drifts over the fixed thermal plume, it creates a linear chain of volcanic islands and underwater seamounts that gradually age and erode over time.";
 
   // Hotspot Position X
   const hotspotX = 11.2;
@@ -12145,13 +12864,33 @@ function buildHotspotScene() {
       }
     }
 
-    // Vegetation blooming and dissolving calculations
+  // Vegetation blooming, orange/brown decay, and dissolving calculations
     let vegFactor1 = 0.0;
-    if (p >= 0.40 && p < 0.72) {
+    if (p >= 0.40 && p < 0.91) {
+      // Blooms from p = 0.40 -> 0.60, stays at full lushness/weathered state until p = 0.91
       vegFactor1 = Math.min(1.0, (p - 0.40) / 0.20);
-    } else if (p >= 0.72) {
-      vegFactor1 = Math.max(0.0, 1.0 - (p - 0.72) / 0.20);
+    } else if (p >= 0.91) {
+      // Delayed fade out from p = 0.91 -> 1.00
+      vegFactor1 = Math.max(0.0, 1.0 - (p - 0.91) / 0.09);
     }
+
+    // Color transition: Lush Green -> Weathered Orange/Brown (p = 0.82 -> 0.95)
+    let decayProgress1 = 0.0;
+    if (p >= 0.82) {
+      decayProgress1 = Math.min(1.0, (p - 0.82) / 0.13);
+    }
+
+    const vegGreen1 = new THREE.Color(0x34d399);
+    const vegDry1   = new THREE.Color(0x854d0e);
+    vegOverlayMat1.color.copy(vegGreen1.clone().lerp(vegDry1, decayProgress1));
+
+    const treeGreen1A = new THREE.Color(0x15803d);
+    const treeDry1A   = new THREE.Color(0x713f12);
+    treeFoliageMat1_A.color.copy(treeGreen1A.clone().lerp(treeDry1A, decayProgress1));
+
+    const treeGreen1B = new THREE.Color(0x166534);
+    const treeDry1B   = new THREE.Color(0x582c0c);
+    treeFoliageMat1_B.color.copy(treeGreen1B.clone().lerp(treeDry1B, decayProgress1));
 
     vegOverlayMat1.opacity = vegFactor1 * 0.88;
     treeTrunkMat1.opacity = vegFactor1 * 0.98;
@@ -12793,6 +13532,17 @@ function updateAgeReticleColors(ageMa) {
 
   if (window.ageRingMat) window.ageRingMat.color.setHex(hexColor);
   if (window.ageLaserLineMat) window.ageLaserLineMat.color.setHex(hexColor);
+}
+
+function toggleTimelineBox(btnEl) {
+  const body = document.getElementById('timeline-body');
+  if (!body) return;
+
+  const isCollapsed = body.classList.toggle('hidden');
+  if (btnEl) {
+    btnEl.innerText = isCollapsed ? '+' : '−';
+    btnEl.title = isCollapsed ? 'Expand timeline' : 'Minimize timeline';
+  }
 }
 
   </script>
